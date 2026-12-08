@@ -1214,6 +1214,12 @@
       reload: loadIngresos,
     });
     loadIngresos(true);
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("registrar") === "1") {
+      document.getElementById("openModalBtn").click();
+      url.searchParams.delete("registrar");
+      window.history.replaceState(null, "", url);
+    }
   }
 
   function initializeExpensePage() {
