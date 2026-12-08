@@ -623,13 +623,46 @@ main.internal-main[data-header-offset="none"] {
     width: 100%;
   }
 
+  .income-history-filters {
+    align-items: stretch !important;
+    flex-direction: column !important;
+    width: 100%;
+  }
+
   .expense-history-filters > *,
   .expense-history-filters .relative,
-  .expense-history-filters select {
+  .expense-history-filters select,
+  .income-history-filters > *,
+  .income-history-filters .relative,
+  .income-history-filters select,
+  .income-history-date-range {
     width: 100% !important;
     min-width: 0 !important;
     max-width: 100%;
     box-sizing: border-box;
+  }
+
+  .income-history-date-range {
+    display: grid !important;
+    grid-template-columns: 20px minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 4px !important;
+    overflow: hidden;
+    padding-right: 10px !important;
+    padding-left: 10px !important;
+  }
+
+  .income-history-date-range input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    font-size: 12px;
+  }
+
+  #incomeExportButton {
+    width: 100% !important;
+    min-width: 0;
+    min-height: 48px;
+    height: auto !important;
   }
 
   .expense-history-filters > .flex {

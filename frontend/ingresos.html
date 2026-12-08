@@ -91,43 +91,44 @@
 <span class="material-symbols-outlined text-[26px]">local_florist</span>
 </div>
 </div></div>
-<!-- Filter & Search Toolbar -->
-<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
-<!-- Search Bar -->
-<div class="flex-1 relative">
-<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
-<input class="w-full h-12 pl-11 pr-4 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container transition-all" id="searchInput" placeholder="Buscar por cliente, folio (#ING-...) o concepto..." type="text">
+<!-- Income History -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="p-space-lg flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
 </div>
-<!-- Filters Group -->
-<div class="flex flex-wrap sm:flex-nowrap items-center gap-3">
-<!-- Category Filter -->
-<div class="relative min-w-[190px]">
-<select class="w-full h-12 px-3.5 bg-surface-container-low text-on-surface rounded-xl font-label-lg text-label-lg focus:outline-none focus:ring-2 focus:ring-primary-container appearance-none cursor-pointer pr-10" id="incomePaymentFilter">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Historial de Ingresos</h2>
+<span class="font-body-sm text-body-sm text-outline">Listado detallado de ventas, pagos y entradas registradas</span>
+</div>
+</div>
+<!-- Search & Filters -->
+<div class="flex flex-wrap items-center gap-space-sm income-history-filters">
+<div class="relative min-w-[240px]">
+<span class="material-symbols-outlined absolute left-3 top-3 text-outline text-[20px]">search</span>
+<input class="w-full h-11 pl-10 pr-4 bg-surface-container-low rounded-xl text-on-surface placeholder:text-outline font-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container" id="searchInput" placeholder="Buscar por folio, concepto..." type="text">
+</div>
+<select class="h-11 px-3 bg-surface-container-low text-on-surface rounded-xl font-body-sm focus:outline-none focus:ring-2 focus:ring-primary-container" id="incomePaymentFilter">
 <option value="">Todos los métodos</option>
 <option value="Efectivo">Efectivo</option>
 <option value="Nequi / Daviplata">Nequi / Daviplata</option>
 <option value="Transferencia Bancaria">Transferencia Bancaria</option>
 <option value="Datáfono / Tarjeta">Datáfono / Tarjeta</option>
 </select>
-<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-[20px]">expand_more</span>
-</div>
-<!-- Date Range Selector -->
-<div class="flex items-center gap-2 bg-surface-container-low px-3.5 h-12 rounded-xl text-on-surface">
+<div class="flex items-center gap-2 bg-surface-container-low px-3.5 h-11 rounded-xl text-on-surface income-history-date-range">
 <span class="material-symbols-outlined text-outline text-[20px]">calendar_today</span>
 <input aria-label="Fecha inicial" class="w-32 bg-transparent text-sm text-on-surface focus:outline-none" id="incomeStartDate" type="date">
 <span class="text-outline">-</span>
 <input aria-label="Fecha final" class="w-32 bg-transparent text-sm text-on-surface focus:outline-none" id="incomeEndDate" type="date">
 </div>
-<!-- Export Button -->
-<button aria-label="Exportar Reporte Excel" class="h-12 px-space-md flex items-center justify-center gap-2 bg-surface-container-high text-on-surface hover:bg-surface-variant font-label-lg text-label-lg rounded-xl transition-colors" data-export-report id="incomeExportButton" type="button">
+<button aria-label="Exportar Reporte Excel" class="h-11 px-space-md flex items-center justify-center gap-2 bg-surface-container-high text-on-surface hover:bg-surface-variant font-label-lg text-label-lg rounded-xl transition-colors" data-export-report id="incomeExportButton" type="button">
 <span class="material-symbols-outlined text-[20px]">download</span>
 <span class="hidden sm:inline">Exportar Reporte</span>
 </button>
 </div>
 </div>
-<!-- Financial Transactions Table Card -->
-<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
-<div class="overflow-x-auto">
+<div class="overflow-x-auto w-full">
 <table class="w-full text-left border-collapse">
 <thead>
 <tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
@@ -420,7 +421,7 @@
 </button>
 </div>
 </div>
-</div>
+</section>
 <!-- Interactive Modal for "Registrar Nuevo Ingreso" -->
 <div class="fixed inset-0 z-50 items-center justify-center p-4 sm:p-6 bg-inverse-surface/40 backdrop-blur-sm overflow-y-auto transition-opacity duration-300 hidden" id="incomeModal">
 <!-- Contenedor del Modal -->
